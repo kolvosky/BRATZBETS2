@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRATZ BETS - Premium Club</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1e0f36 0%, #090410 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra de Navegação */
+        navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 7, 28, 0.9);
+            padding: 15px 5%;
+            border-bottom: 2px solid #a855f7;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #ff8800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            color: #b992f7;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #fff;
+            background: #7e22ce;
+        }
+
+        .user-panel {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-select {
+            background: #150d22;
+            color: #fff;
+            border: 1px solid #a855f7;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .saldo-nav {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid #22c55e;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #22c55e;
+        }
+
+        /* Containers de Telas */
+        .page-content {
+            flex: 1;
+            padding: 30px 5%;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HOME */
+        .welcome-container {
+            display: flex;
+            background: linear-gradient(135deg, #2e1a47 0%, #130924 100%);
+            border: 2px solid #ffd700;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .welcome-image-side {
+            flex: 1;
+            min-width: 300px;
+            max-height: 480px;
+            display: flex;
+            justify-content: center;
+            background: #090410;
+            overflow: hidden;
+        }
+
+        .welcome-image-side img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .welcome-text-side {
+            flex: 1.2;
+            padding: 40px;
+            min-width: 300px;
+        }
+
+        .welcome-text-side h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .welcome-text-side p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Rank de Jogadores */
+        .leaderboard-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 35px;
+        }
+
+        .leaderboard-box h2 {
+            color: #ffd700;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .leaderboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .rank-card {
+            background: rgba(15, 7, 28, 0.6);
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #a855f7;
+        }
+
+        .rank-card.top-player {
+            border-left-color: #ffd700;
+            background: rgba(253, 224, 71, 0.05);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s;
+            cursor: pointer;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.3);
+        }
+
+        .game-thumb {
+            height: 130px;
+            background: #23133a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .game-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .game-card p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            padding: 0 15px 15px;
+            height: 50px;
+        }
+
+        .btn-play {
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        /* ESTRUTURA DOS JOGOS */
+        .game-wrapper {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid #a855f7;
+            border-radius: 20px;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .game-wrapper h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: #ffd700;
+        }
+
+        /* COMPONENTE DA JOGADA / INPUT */
+        .bet-control-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .bet-label {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            font-weight: bold;
+        }
+
+        /* HISTÓRICO GLOBAL */
+        .history-section-title {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+        .generic-history-box {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 5px;
+            min-height: 30px;
+        }
+
+        /* ANIMAÇÃO DOS DADOS (DICE 2VS2) */
+        .dice-arena {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .dice-team h4 { margin-bottom: 10px; font-weight: bold; }
+        .team-red h4 { color: #ef4444; }
+        .team-blue h4 { color: #3b82f6; }
+
+        .dice-pair { display: flex; gap: 10px; justify-content: center; }
+
+        .animated-dice {
+            font-size: 3.5rem;
+            background: #fff;
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .team-red .animated-dice { color: #ef4444; border: 2px solid #ef4444; }
+        .team-blue .animated-dice { color: #3b82f6; border: 2px solid #3b82f6; }
+
+        .rolling {
+            animation: spinDice 0.6s infinite linear;
+        }
+
+        @keyframes spinDice {
+            0% { transform: rotate(0deg) scale(0.9); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(0.9); }
+        }
+
+        .dice-history-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .badge-red { background: #ef4444; color: #fff; }
+        .badge-blue { background: #3b82f6; color: #fff; }
+        .badge-tie { background: #7e22ce; color: #fff; }
+
+        /* CASSINO AO VIVO: ROLETA PREMIUM COM GIRO VISUAL */
+        .live-roulette-container {
+            background: #0f081d;
+            border: 3px solid #ffd700;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roulette-viewport {
+            background: #090410;
+            border: 2px solid #a855f7;
+            border-radius: 10px;
+            height: 80px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .roulette-ribbon {
+            display: flex;
+            position: absolute;
+            left: 0;
+            transition: none;
+            gap: 0;
+        }
+
+        .roulette-cell {
+            min-width: 60px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .roulette-pointer {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #ffd700;
+            z-index: 50;
+            box-shadow: 0 0 10px #ffd700;
+            transform: translateX(-50%);
+        }
+
+        .num-red { background: #ef4444; color: white; }
+        .num-black { background: #1e1b4b; color: white; }
+        .num-green { background: #22c55e; color: white; }
+
+        .history-ball {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        /* SLOTS ESTILO TIGRINHO 3X3 (9 LINHAS) */
+        .bratz-mascot-container {
+            background: linear-gradient(135deg, #7e22ce 0%, #2e1a47 100%);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ffd700;
+            position: relative;
+        }
+        .mascot-avatar {
+            font-size: 2.5rem;
+            animation: bounceMascot 2s infinite ease-in-out;
+            display: inline-block;
+        }
+        @keyframes bounceMascot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .mascot-speech {
+            font-size: 0.95rem;
+            color: #ffd700;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* Alerta de Modo Fortuna (10x Multiplicador) */
+        .bonus-card-alert {
+            background: linear-gradient(45deg, #eab308, #db2777);
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin: 10px 0;
+            display: none;
+            animation: pulseAlert 0.4s infinite alternate;
+            box-shadow: 0 0 20px #eab308;
+        }
+        @keyframes pulseAlert {
+            from { transform: scale(0.98); }
+            to { transform: scale(1.02); }
+        }
+
+        .slots-machine-3x3 {
+            background: linear-gradient(180deg, #ffd700 0%, #b45309 100%);
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            max-width: 360px;
+            margin: 15px auto;
+        }
+
+        .grid-3x3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: #150d22;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .slot-cell {
+            background: #fff;
+            color: #000;
+            font-size: 2.8rem;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .cell-rolling {
+            animation: rollCellEffect 0.12s infinite linear;
+        }
+        @keyframes rollCellEffect {
+            0% { transform: translateY(-8px); opacity: 0.4; }
+            50% { transform: translateY(8px); opacity: 0.2; }
+            100% { transform: translateY(-8px); opacity: 0.4; }
+        }
+
+        /* AVIÃOZINHO CRASH */
+        .crash-area {
+            background: #090410;
+            height: 220px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plane-canvas {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 2.8rem;
+            transition: bottom 0.1s linear, left 0.1s linear;
+            z-index: 5;
+        }
+
+        .crash-live-info {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+        .multiplier { font-size: 4rem; font-weight: 800; color: #22c55e; text-shadow: 0 0 15px rgba(34,197,94,0.4); }
+        .multiplier.crashed { color: #ef4444 !important; text-shadow: 0 0 15px rgba(239,68,68,0.4); }
+
+        /* Controles Comuns */
+        .input-aposta {
+            background: #150d22;
+            border: 1px solid #a855f7;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            width: 130px;
+            font-size: 1.1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #a855f7 0%, #6b21a8 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 280px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(168,85,247,0.4);
+        }
+        .btn-action:disabled { background: #475569; cursor: not-allowed; box-shadow: none; }
+        .btn-crash-out { background: #eab308; color: #000; }
+
+        .selector-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-select {
+            border: 2px solid transparent;
+            padding: 10px 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+        }
+        .btn-red { background: #ef4444; }
+        .btn-black { background: #1e1b4b; border-color: #475569; }
+        .btn-green { background: #22c55e; }
+        .btn-blue { background: #3b82f6; }
+        .btn-purple { background: #7e22ce; }
+        .btn-select.selected { border-color: #ffd700; box-shadow: 0 0 12px #ffd700; }
+
+        .message-box { margin-top: 15px; font-size: 1.1rem; font-weight: 600; min-height: 25px; }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <navbar>
+        <div class="nav-logo" onclick="switchScreen('home')">BRATZ BETS</div>
+        <div class="nav-menu">
+            <div class="nav-item active" id="menu-home" onclick="switchScreen('home')">Início</div>
+            <div class="nav-item" id="menu-slots" onclick="switchScreen('slots')">Slots Bratz</div>
+            <div class="nav-item" id="menu-crash" onclick="switchScreen('crash')">Crash Live</div>
+            <div class="nav-item" id="menu-dice" onclick="switchScreen('dice')">Dados</div>
+            <div class="nav-item" id="menu-roulette" onclick="switchScreen('roulette')">Roleta Live</div>
+        </div>
+        
+        <div class="user-panel">
+            <select id="user-selector" class="user-select" onchange="alterarUsuario()">
+                </select>
+            <button onclick="criarNovoUsuario()" class="btn-select btn-purple" style="padding: 5px 10px; font-size:0.8rem;">+ Criar Player</button>
+            <div class="saldo-nav">Saldo: <span id="global-saldo">1000</span> BRZ</div>
+        </div>
+    </navbar>
+
+    <div class="page-content">
+
+        <div id="screen-home" class="screen active">
+            <div class="welcome-container">
+                <div class="welcome-image-side">
+                    <img src="WhatsApp Image 2026-07-08 at 10.23.50.jpeg" alt="BRATZ BETS Banner Oficial">
+                </div>
+                <div class="welcome-text-side">
+                    <h1>BRATZ BETS</h1>
+                    <p>Seja bem-vindo ao Hub Oficial de resenha do grupo! Crie sua conta para acompanhar o ranking da galera e jogue nas versões premium dos minijogos com animações realistas.</p>
+                    <p style="font-size: 0.9rem; color: #a855f7;">Troque de player na barra superior e dispute o topo da tabela!</p>
+                </div>
+            </div>
+
+            <div class="leaderboard-box">
+                <h2>🏆 Hall da Fama (Leaderboard do Grupo)</h2>
+                <div class="leaderboard-grid" id="leaderboard-dom">
+                    </div>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card" onclick="switchScreen('slots')">
+                    <div class="game-thumb">🐯</div>
+                    <h3>Slots Bratz (Estilo Tigrinho)</h3>
+                    <p>Bobinas 3x3 com 9 linhas de pagamento e super bônus surpresa de 10x!</p>
+                    <button class="btn-play">Jogar</button>
+                </div>
+                <div class="game-card" onclick="switchScreen('crash')">
+                    <div class="game-thumb">🚀</div>
+                    <h3>Bratz Crash Live</h3>
+                    <p>Veja o foguete decolar e retire sua aposta antes do estouro.</p>
+                    <button class="btn-play">Jogar</button>
+                </div>
+                <div class="game-card" onclick="switchScreen('dice')">
+                    <div class="game-thumb">🎲</div>
+                    <h3>Batalha de Dados</h3>
+                    <p>Vermelhos contra Azuis. Quem joga o maior valor? Com painel de histórico.</p>
+                    <button class="btn-play">Jogar</button>
+                </div>
+                <div class="game-card" onclick="switchScreen('roulette')">
+                    <div class="game-thumb">🎡</div>
+                    <h3>Roleta Real de Cassino</h3>
+                    <p>Aposte em números ou cores clássicas com animação da esteira girando.</p>
+                    <button class="btn-play">Jogar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-slots" class="screen">
+            <div class="game-wrapper">
+                <div class="bratz-mascot-container">
+                    <div class="mascot-avatar">😎</div>
+                    <div class="mascot-speech" id="mascot-talk">Solta a boa! O Bratz tá pagando!</div>
+                </div>
+
+                <h2>Bratz Fortune Tiger (3x3)</h2>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 10px;">Ganhe alinhando 3 símbolos idênticos na horizontal, vertical ou diagonal!</p>
+                
+                <div class="bet-control-container">
+                    <span class="bet-label">VALOR DA APOSTA:</span>
+                    <input type="number" id="slots-bet" class="input-aposta" value="50">
+                </div>
+
+                <div class="bonus-card-alert" id="slots-bonus-card">🔥 MODO FORTUNA ATIVADO! CARTA BÔNUS 10X! 🔥</div>
+
+                <div class="slots-machine-3x3">
+                    <div class="grid-3x3">
+                        <div class="slot-cell" id="c0">🐯</div>
+                        <div class="slot-cell" id="c1">🐯</div>
+                        <div class="slot-cell" id="c2">🐯</div>
+                        <div class="slot-cell" id="c3">🐯</div>
+                        <div class="slot-cell" id="c4">🐯</div>
+                        <div class="slot-cell" id="c5">🐯</div>
+                        <div class="slot-cell" id="c6">🐯</div>
+                        <div class="slot-cell" id="c7">🐯</div>
+                        <div class="slot-cell" id="c8">🐯</div>
+                    </div>
+                </div>
+                
+                <button class="btn-action" id="btn-spin-slots" onclick="jogarSlots()">Girar Símbolos</button>
+                <div class="message-box" id="msg-slots"></div>
+            </div>
+        </div>
+
+        <div id="screen-crash" class="screen">
+            <div class="game-wrapper">
+                <h2>Aviãozinho Crash</h2>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 15px;">Acompanhe o lançamento em tempo real</p>
+                
+                <div class="bet-control-container">
+                    <span class="bet-label">VALOR DA APOSTA:</span>
+                    <input type="number" id="crash-bet" class="input-aposta" value="50">
+                </div>
+                
+                <div class="crash-area">
+                    <div class="plane-canvas" id="plane-node">🚀</div>
+                    <div class="crash-live-info">
+                        <div class="multiplier" id="crash-mult">1.00x</div>
+                    </div>
+                </div>
+
+                <button class="btn-action" id="btn-crash-control" onclick="controleCrash()">Iniciar Partida</button>
+                <div class="message-box" id="msg-crash"></div>
+            </div>
+        </div>
+
+        <div id="screen-dice" class="screen">
+            <div class="game-wrapper">
+                <h2>Batalha de Dados (2vs2)</h2>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 15px;">Qual dupla somará o maior valor total?</p>
+                
+                <div class="bet-control-container">
+                    <span class="bet-label">VALOR DA APOSTA:</span>
+                    <input type="number" id="dice-bet" class="input-aposta" value="50">
+                </div>
+
+                <div class="selector-box">
+                    <button class="btn-select btn-red selected" id="btn-dice-red" onclick="selectDiceWinner('RED')">Dupla Vermelha (2x)</button>
+                    <button class="btn-select btn-purple" id="btn-dice-tie" onclick="selectDiceWinner('TIE')">Empate (5x)</button>
+                    <button class="btn-select btn-blue" id="btn-dice-blue" onclick="selectDiceWinner('BLUE')">Dupla Azul (2x)</button>
+                </div>
+
+                <div class="dice-arena">
+                    <div class="dice-team team-red">
+                        <h4>Vermelho</h4>
+                        <div class="dice-pair">
+                            <div class="animated-dice" id="dice-r1">⚀</div>
+                            <div class="animated-dice" id="dice-r2">⚀</div>
+                        </div>
+                    </div>
+                    <div class="dice-team team-blue">
+                        <h4>Azul</h4>
+                        <div class="dice-pair">
+                            <div class="animated-dice" id="dice-b1">⚀</div>
+                            <div class="animated-dice" id="dice-b2">⚀</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-action" id="btn-roll-dice" onclick="jogarDados()">Lançar Dados</button>
+                <div class="message-box" id="msg-dice"></div>
+
+                <div class="history-section-title">Histórico de Batalhas:</div>
+                <div class="generic-history-box" id="dice-history-box"></div>
+            </div>
+        </div>
+
+        <div id="screen-roulette" class="screen">
+            <div class="game-wrapper">
+                <h2>Roleta Real de Cassino</h2>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 10px;">Aposta em Número (35x) ou Cor Clássica (2x)</p>
+                
+                <div style="display:flex; gap:10px; justify-content:center; margin-bottom:15px; align-items:center;">
+                    <span class="bet-label">VALOR:</span>
+                    <input type="number" id="roulette-bet" class="input-aposta" value="50">
+                    <span class="bet-label">Nº (0-36):</span>
+                    <input type="number" id="roulette-num-choice" class="input-aposta" placeholder="Opcional" min="0" max="36" style="width:100px;">
+                </div>
+                
+                <div class="selector-box">
+                    <button class="btn-select btn-red selected" id="btn-col-red" onclick="selectRouletteColor('red')">Mesa Vermelha</button>
+                    <button class="btn-select btn-black" id="btn-col-black" onclick="selectRouletteColor('black')">Mesa Preta</button>
+                </div>
+
+                <div class="live-roulette-container">
+                    <div class="roulette-viewport">
+                        <div class="roulette-pointer"></div>
+                        <div class="roulette-ribbon" id="roulette-loop-ribbon">
+                            </div>
+                    </div>
+                    <div class="history-section-title">Últimos Números Sorteados:</div>
+                    <div class="generic-history-box" id="roulette-history-box"></div>
+                </div>
+
+                <button class="btn-action" id="btn-spin-roulette" onclick="jogarRoleta()">Girar Roleta</button>
+                <div class="message-box" id="msg-roulette"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        BRATZ BETS Club - Desenvolvido exclusivamente para resenhas e entretenimento local sem transações reais.
+    </footer>
+
+    <script>
+        // --- SISTEMA MULTI-USUÁRIOS LOCALSTORAGE ---
+        let usuarios = { "Admin": 1000, "Resenha 1": 1000, "Resenha 2": 1000 };
+        let usuarioAtual = "Admin";
+
+        function inicializarUsuarios() {
+            if (localStorage.getItem("bratz_players")) {
+                usuarios = JSON.parse(localStorage.getItem("bratz_players"));
+            }
+            if (localStorage.getItem("bratz_current")) {
+                usuarioAtual = localStorage.getItem("bratz_current");
+                if(!usuarios[usuarioAtual]) usuarioAtual = Object.keys(usuarios)[0];
+            }
+            renderizarListaUsuarios();
+            atualizarInterfaceUsuario();
+            renderLeaderboard();
+            construirEsteiraRoleta();
+        }
+
+        function salvarDados() {
+            localStorage.setItem("bratz_players", JSON.stringify(usuarios));
+            localStorage.setItem("bratz_current", usuarioAtual);
+            renderLeaderboard();
+        }
+
+        function renderizarListaUsuarios() {
+            const selector = document.getElementById("user-selector");
+            selector.innerHTML = "";
+            for (let nick in usuarios) {
+                let opt = document.createElement("option");
+                opt.value = nick; opt.innerText = nick;
+                if(nick === usuarioAtual) opt.selected = true;
+                selector.appendChild(opt);
+            }
+        }
+
+        function alterarUsuario() {
+            usuarioAtual = document.getElementById("user-selector").value;
+            localStorage.setItem("bratz_current", usuarioAtual);
+            atualizarInterfaceUsuario();
+            resetarEstadoCrash();
+        }
+
+        function criarNovoUsuario() {
+            let nick = prompt("Nome do novo jogador:");
+            if (!nick) return; nick = nick.trim();
+            if (usuarios[nick] !== undefined) { alert("Esse player já existe!"); return; }
+            usuarios[nick] = 1000; usuarioAtual = nick;
+            salvarDados(); renderizarListaUsuarios(); atualizarInterfaceUsuario();
+        }
+
+        function atualizarInterfaceUsuario() {
+            document.getElementById('global-saldo').innerText = usuarios[usuarioAtual];
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById("leaderboard-dom");
+            container.innerHTML = "";
+            let ordenados = Object.entries(usuarios).sort((a,b) => b[1] - a[1]);
+            ordenados.forEach(([name, cash], index) => {
+                let card = document.createElement("div");
+                card.className = `rank-card ${index === 0 ? 'top-player' : ''}`;
+                card.innerHTML = `<span>#${index+1} <b>${name}</b></span> <span>${cash} BRZ</span>`;
+                container.appendChild(card);
+            });
+        }
+
+        // PARÂMETROS GLOBAIS DE CADA MODALIDADE
+        let diceTargetWinner = 'RED';
+        let rouletteColorChoice = 'red';
+        let historicoRoleta = [];
+        let historicoDados = [];
+
+        // Configuração de Símbolos do Caça-Níquel (Estilo Fortune Tiger)
+        // Multiplicadores base por linha de 3 idênticos
+        const itensSlot = [
+            { s: '🍊', m: 3, txt: "Laranja Pagou!" },
+            { s: '🍉', m: 5, txt: "Melancia Boa!" },
+            { s: '🔔', m: 8, txt: "Sinos Tocando!" },
+            { s: '💎', m: 15, txt: "Brilhante Premium!" },
+            { s: '💵', m: 25, txt: "Bolada de Dinheiro!" },
+            { s: '👑', m: 50, txt: "REI DO BRATZ! Máximo!" }
+        ];
+
+        // Layout da Roleta Europeia
+        const roletaLayout = [
+            {n:0, c:'green'}, {n:32, c:'red'}, {n:15, c:'black'}, {n:19, c:'red'}, {n:4, c:'black'}, 
+            {n:21, c:'red'}, {n:2, c:'black'}, {n:25, c:'red'}, {n:17, c:'black'}, {n:34, c:'red'}, 
+            {n:6, c:'black'}, {n:27, c:'red'}, {n:13, c:'black'}, {n:36, c:'red'}, {n:11, c:'black'}, 
+            {n:30, c:'red'}, {n:8, c:'black'}, {n:23, c:'red'}, {n:10, c:'black'}, {n:5, c:'red'}, 
+            {n:24, c:'black'}, {n:16, c:'red'}, {n:33, c:'black'}, {n:1, c:'red'}, {n:20, c:'black'}, 
+            {n:14, c:'red'}, {n:31, c:'black'}, {n:9, c:'red'}, {n:22, c:'black'}, {n:18, c:'red'}, 
+            {n:29, c:'black'}, {n:7, c:'red'}, {n:28, c:'black'}, {n:12, c:'red'}, {n:35, c:'black'}, 
+            {n:3, c:'red'}, {n:26, c:'black'}
+        ];
+
+        function switchScreen(screenName) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById(`screen-${screenName}`).classList.add('active');
+            document.getElementById(`menu-${screenName}`).classList.add('active');
+            resetarEstadoCrash();
+        }
+
+        // ==================== ENGINE: SLOTS FORTUNE TIGER BRATZ ====================
+        function jogarSlots() {
+            const bInput = document.getElementById('slots-bet');
+            let aposta = parseInt(bInput.value);
+            
+            if (isNaN(aposta) || aposta <= 0) { alert('Defina uma aposta válida.'); return; }
+            if (usuarios[usuarioAtual] < aposta) { document.getElementById('msg-slots').innerText = 'Saldo insuficiente!'; return; }
+            
+            usuarios[usuarioAtual] -= aposta; atualizarInterfaceUsuario(); salvarDados();
+            
+            const btn = document.getElementById('btn-spin-slots'); btn.disabled = true;
+            const mascotTalk = document.getElementById('mascot-talk');
+            const alertBonus = document.getElementById('slots-bonus-card');
+            
+            mascotTalk.innerText = "Girando... Cruza os dedos!";
+            alertBonus.style.display = "none";
+
+            // Sorteia se vai ativar a Carta Bônus de 10x (20% de chance)
+            let isBonusRound = Math.random() < 0.20;
+
+            // Inicia animação visual das células
+            for (let i = 0; i < 9; i++) {
+                document.getElementById(`c${i}`).classList.add('cell-rolling');
+            }
+
+            setTimeout(() => {
+                if(isBonusRound) {
+                    alertBonus.style.display = "block";
+                    mascotTalk.innerText = "BÔNUS COMPRADO! TUDO VALE 10X MAIS!";
+                }
+
+                // Preenche as 9 posições finais
+                let matrizResultado = [];
+                for (let i = 0; i < 9; i++) {
+                    let randomItem = itensSlot[Math.floor(Math.random() * itensSlot.length)];
+                    document.getElementById(`c${i}`).classList.remove('cell-rolling');
+                    document.getElementById(`c${i}`).innerText = randomItem.s;
+                    matrizResultado.push(randomItem);
+                }
+
+                // Validação de Linhas Premiadas (9 Linhas de pagamento)
+                const linhasPremio = [
+                    [0,1,2], [3,4,5], [6,7,8], // Horizontais
+                    [0,3,6], [1,4,7], [2,5,8], // Verticais
+                    [0,4,8], [2,4,6]           // Diagonais
+                ];
+
+                let totalMultiplicadorGanhado = 0;
+                let detalhePremios = [];
+
+                linhasPremio.forEach(linha => {
+                    let itemA = matrizResultado[linha[0]];
+                    let itemB = matrizResultado[linha[1]];
+                    let itemC = matrizResultado[linha[2]];
+
+                    if(itemA.s === itemB.s && itemB.s === itemC.s) {
+                        totalMultiplicadorGanhado += itemA.m;
+                        if(!detalhePremios.includes(itemA.txt)) detalhePremios.push(itemA.txt);
+                    }
+                });
+
+                const mBox = document.getElementById('msg-slots');
+                if (totalMultiplicadorGanhado > 0) {
+                    if (isBonusRound) totalMultiplicadorGanhado *= 10;
+                    
+                    let retornoFinanceiro = aposta * totalMultiplicadorGanhado;
+                    usuarios[usuarioAtual] += retornoFinanceiro;
+                    
+                    mBox.style.color = '#22c55e';
+                    mBox.innerText = `GANHOU! ${detalhePremios.join(' | ')} Total: +${retornoFinanceiro} BRZ (${totalMultiplicadorGanhado}x)`;
+                    mascotTalk.innerText = "O BRATZ SOLTOU A CARTA! FOI CURRICULO!";
+                } else {
+                    mBox.style.color = '#94a3b8';
+                    mBox.innerText = 'Nenhuma linha combinada. Tente o próximo giro!';
+                    mascotTalk.innerText = "Quase lá! Tenta mais uma rodada.";
+                }
+
+                atualizarInterfaceUsuario(); salvarDados();
+                btn.disabled = false;
+            }, 1400);
+        }
+
+        // ==================== ENGINE: CRASH LIVE ====================
+        let crashInterval, crashMult = 1.00, crashStatus = 'idle', crashBetValue = 0;
+        function controleCrash() {
+            const btn = document.getElementById('btn-crash-control'), input = document.getElementById('crash-bet'), m = document.getElementById('msg-crash');
+            const plane = document.getElementById('plane-node');
+
+            if (crashStatus === 'idle') {
+                crashBetValue = parseInt(input.value);
+                if (isNaN(crashBetValue) || crashBetValue <= 0 || crashBetValue > usuarios[usuarioAtual]) { m.innerText = 'Aposta inválida.'; return; }
+                usuarios[usuarioAtual] -= crashBetValue; atualizarInterfaceUsuario(); salvarDados();
+                input.disabled = true; m.innerText = ''; crashStatus = 'running';
+                btn.innerText = 'SAIR (CASH OUT)'; btn.classList.add('btn-crash-out');
+                
+                let target = parseFloat((Math.random() * 4 + 1.05).toFixed(2));
+                
+                crashInterval = setInterval(() => {
+                    crashMult += 0.04; 
+                    document.getElementById('crash-mult').innerText = crashMult.toFixed(2) + 'x';
+                    
+                    let progresso = Math.min((crashMult - 1) * 45, 160);
+                    plane.style.bottom = (20 + progresso) + 'px';
+                    plane.style.left = (20 + progresso * 1.8) + 'px';
+
+                    if (crashMult >= target) {
+                        clearInterval(crashInterval);
+                        document.getElementById('crash-mult').classList.add('crashed');
+                        document.getElementById('crash-mult').innerText = 'CRASHED';
+                        
+                        plane.style.bottom = '300px'; plane.style.left = '600px';
+                        m.style.color = '#ef4444'; m.innerText = `O sistema explodiu em ${target.toFixed(2)}x!`;
+                        btn.disabled = true; setTimeout(resetarEstadoCrash, 2200);
+                    }
+                }, 100);
+            } else if (crashStatus === 'running') {
+                clearInterval(crashInterval); crashStatus = 'cashed';
+                let win = Math.floor(crashBetValue * crashMult); usuarios[usuarioAtual] += win; atualizarInterfaceUsuario(); salvarDados();
+                m.style.color = '#22c55e'; m.innerText = `Lucro garantido! +${win} BRZ!`;
+                btn.disabled = true; setTimeout(resetarEstadoCrash, 2200);
+            }
+        }
+        function resetarEstadoCrash() {
+            clearInterval(crashInterval); crashStatus = 'idle'; crashMult = 1.00;
+            const input = document.getElementById('crash-bet'); if(input) input.disabled = false;
+            const btn = document.getElementById('btn-crash-control');
+            if(btn) { btn.disabled = false; btn.innerText = 'Iniciar Partida'; btn.classList.remove('btn-crash-out'); }
+            const mult = document.getElementById('crash-mult'); if(mult) { mult.classList.remove('crashed'); mult.innerText = '1.00x'; }
+            const plane = document.getElementById('plane-node'); if(plane) { plane.style.bottom = '20px'; plane.style.left = '20px'; }
+        }
+
+        // ==================== ENGINE: DADOS 2VS2 COM HISTÓRICO ====================
+        function selectDiceWinner(choice) {
+            diceTargetWinner = choice;
+            document.getElementById('btn-dice-red').classList.toggle('selected', choice === 'RED');
+            document.getElementById('btn-dice-tie').classList.toggle('selected', choice === 'TIE');
+            document.getElementById('btn-dice-blue').classList.toggle('selected', choice === 'BLUE');
+        }
+        function jogarDados() {
+            const bInput = document.getElementById('dice-bet');
+            let aposta = parseInt(bInput.value);
+
+            if (isNaN(aposta) || aposta <= 0) { alert('Aposta inválida.'); return; }
+            if (usuarios[usuarioAtual] < aposta) { document.getElementById('msg-dice').innerText = 'Saldo insuficiente!'; return; }
+            
+            usuarios[usuarioAtual] -= aposta; atualizarInterfaceUsuario(); salvarDados();
+            const btn = document.getElementById('btn-roll-dice'); btn.disabled = true;
+            
+            const diceIds = ['dice-r1', 'dice-r2', 'dice-b1', 'dice-b2'];
+            const diceIcons = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            
+            diceIds.forEach(id => document.getElementById(id).classList.add('rolling'));
+
+            setTimeout(() => {
+                diceIds.forEach(id => document.getElementById(id).classList.remove('rolling'));
+                
+                let vr1 = Math.floor(Math.random() * 6) + 1;
+                let vr2 = Math.floor(Math.random() * 6) + 1;
+                let vb1 = Math.floor(Math.random() * 6) + 1;
+                let vb2 = Math.floor(Math.random() * 6) + 1;
+
+                document.getElementById('dice-r1').innerText = diceIcons[vr1 - 1];
+                document.getElementById('dice-r2').innerText = diceIcons[vr2 - 1];
+                document.getElementById('dice-b1').innerText = diceIcons[vb1 - 1];
+                document.getElementById('dice-b2').innerText = diceIcons[vb2 - 1];
+
+                let somaRed = vr1 + vr2; let somaBlue = vb1 + vb2;
+                let outcome = somaRed > somaBlue ? 'RED' : somaBlue > somaRed ? 'BLUE' : 'TIE';
+                
+                const m = document.getElementById('msg-dice');
+                let textoRes = `[VM: ${somaRed}] vs [AZ: ${somaBlue}] -> `;
+
+                if (outcome === diceTargetWinner) {
+                    let multiplicadorDado = diceTargetWinner === 'TIE' ? 5 : 2;
+                    let ganho = aposta * multiplicadorDado;
+                    usuarios[usuarioAtual] += ganho;
+                    m.style.color = '#22c55e'; m.innerText = textoRes + `Acertou! Faturou +${ganho} BRZ`;
+                } else {
+                    m.style.color = '#ef4444'; m.innerText = textoRes + 'A banca levou essa!';
+                }
+
+                historicoDados.unshift({ res: outcome, label: `${somaRed}x${somaBlue}` });
+                if(historicoDados.length > 6) historicoDados.pop();
+                atualizarHistoricoDados();
+
+                atualizarInterfaceUsuario(); salvarDados();
+                btn.disabled = false;
+            }, 700);
+        }
+
+        function atualizarHistoricoDados() {
+            const box = document.getElementById('dice-history-box'); box.innerHTML = "";
+            historicoDados.forEach(d => {
+                let node = document.createElement('div');
+                let classeCor = d.res === 'RED' ? 'badge-red' : d.res === 'BLUE' ? 'badge-blue' : 'badge-tie';
+                node.className = `dice-history-badge ${classeCor}`;
+                node.innerText = `${d.res} (${d.label})`;
+                box.appendChild(node);
+            });
+        }
+
+        // ==================== ENGINE: ROLETA REALISTICA INTERATIVA ====================
+        function construirEsteiraRoleta() {
+            const ribbon = document.getElementById('roulette-loop-ribbon');
+            ribbon.innerHTML = "";
+            // Criamos uma sequência tripla do mapa de números para possibilitar uma rolagem fluída infinita
+            let layoutTriplicado = [...roletaLayout, ...roletaLayout, ...roletaLayout];
+            layoutTriplicado.forEach(item => {
+                let cell = document.createElement('div');
+                cell.className = `roulette-cell num-${item.c}`;
+                cell.innerText = item.n;
+                ribbon.appendChild(cell);
+            });
+        }
+
+        function selectRouletteColor(color) {
+            rouletteColorChoice = color;
+            document.getElementById('btn-col-red').classList.toggle('selected', color === 'red');
+            document.getElementById('btn-col-black').classList.toggle('selected', color === 'black');
+        }
+
+        function jogarRoleta() {
+            const betInput = document.getElementById('roulette-bet');
+            const numInput = document.getElementById('roulette-num-choice');
+            let aposta = parseInt(betInput.value);
+            let apostaNumero = numInput.value !== "" ? parseInt(numInput.value) : null;
+
+            if (isNaN(aposta) || aposta <= 0 || aposta > usuarios[usuarioAtual]) { alert('Defina um valor de aposta válido.'); return; }
+            if (apostaNumero !== null && (apostaNumero < 0 || apostaNumero > 36)) { alert('Número deve ser entre 0 e 36.'); return; }
+
+            usuarios[usuarioAtual] -= aposta; atualizarInterfaceUsuario(); salvarDados();
+            const btn = document.getElementById('btn-spin-roulette'); btn.disabled = true;
+            
+            const ribbon = document.getElementById('roulette-loop-ribbon');
+            
+            // Escolhe um índice aleatório correspondente à segunda cópia do array central
+            let indiceSorteado = Math.floor(Math.random() * roletaLayout.length) + roletaLayout.length;
+            let sorteado = roletaLayout[indiceSorteado - roletaLayout.length];
+
+            // Cálculo exato de deslocamento em pixels para centralizar o número vencedor
+            let larguraCelula = 60;
+            let centroJanela = document.querySelector('.roulette-viewport').clientWidth / 2;
+            let deslocamentoFinal = (indiceSorteado * larguraCelula) - centroJanela + (larguraCelula / 2);
+
+            // Inicia animação via transição CSS controlada por tempo
+            ribbon.style.transition = "all 2.5s cubic-bezier(0.1, 0.8, 0.1, 1)";
+            ribbon.style.transform = `translateX(-${deslocamentoFinal}px)`;
+
+            setTimeout(() => {
+                const m = document.getElementById('msg-roulette');
+                let ganhou = false; let faturamentoTotal = 0;
+
+                if (apostaNumero !== null) {
+                    if (sorteado.n === apostaNumero) { ganhou = true; faturamentoTotal = aposta * 35; }
+                } else {
+                    if (sorteado.c === rouletteColorChoice) { ganhou = true; faturamentoTotal = aposta * 2; }
+                }
+
+                if (ganhou) {
+                    usuarios[usuarioAtual] += faturamentoTotal;
+                    m.style.color = '#22c55e'; m.innerText = `Resultado: Número ${sorteado.n}! Você ganhou +${faturamentoTotal} BRZ!`;
+                } else {
+                    m.style.color = '#ef4444'; m.innerText = `Resultado: Número ${sorteado.n}. Não foi dessa vez!`;
+                }
+
+                historicoRoleta.unshift(sorteado);
+                if(historicoRoleta.length > 8) historicoRoleta.pop();
+                atualizarHistoricoRoleta();
+
+                atualizarInterfaceUsuario(); salvarDados();
+                btn.disabled = false;
+            }, 2600);
+        }
+
+        function atualizarHistoricoRoleta() {
+            const box = document.getElementById('roulette-history-box'); box.innerHTML = "";
+            historicoRoleta.forEach(item => {
+                let node = document.createElement('div');
+                node.className = `history-ball num-${item.c}`;
+                node.innerText = item.n;
+                box.appendChild(node);
+            });
+        }
+
+        window.onload = inicializarUsuarios;
+    </script>
+</body>
+</html>
